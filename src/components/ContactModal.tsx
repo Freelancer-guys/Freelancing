@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle2, AlertCircle } from 'lucide-react';
+import { X, CheckCircle2, AlertCircle, Mail, Linkedin, Instagram, MessageSquare } from 'lucide-react';
 import { useState, FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
 
@@ -56,10 +56,10 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
       }
     }
 
-    // Mailto fallback if EmailJS keys are missing or failed
+    // Mailto fallback
     const mailtoSubject = encodeURIComponent(`Project Inquiry from ${formData.name}`);
     const mailtoBody = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
-    window.location.href = `mailto:kasulaswagathreddy4296@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+    window.location.href = `mailto:swagathreddykasula@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
 
     setIsSuccess(true);
     setFormData({ name: '', email: '', message: '' });
@@ -116,6 +116,40 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
             </div>
 
             <div className="p-6">
+              {/* Direct Quick Contact Buttons */}
+              <div className="mb-8">
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">
+                  Quick Reach Out
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  <a
+                    href="mailto:swagathreddykasula@gmail.com"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-[#F5F5F7] hover:bg-gray-200 text-[#121212] rounded-full text-xs font-semibold transition-all border border-gray-200"
+                  >
+                    <Mail size={14} />
+                    <span>Email Me</span>
+                  </a>
+                  <a
+                    href="https://linkedin.com/in/swagathreddykasula"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-[#0A66C2]/10 hover:bg-[#0A66C2]/20 text-[#0A66C2] rounded-full text-xs font-semibold transition-all border border-[#0A66C2]/20"
+                  >
+                    <Linkedin size={14} />
+                    <span>LinkedIn</span>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/_swagathreddy/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-orange-500/10 hover:from-purple-500/20 hover:via-pink-500/20 hover:to-orange-500/20 text-pink-600 rounded-full text-xs font-semibold transition-all border border-pink-200"
+                  >
+                    <Instagram size={14} />
+                    <span>Instagram DM</span>
+                  </a>
+                </div>
+              </div>
+
               {isSuccess ? (
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
@@ -137,7 +171,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     </div>
                   )}
                   
-                  <div>
+                  <div className="relative border-t border-gray-100 pt-6">
                     <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
                     <input
                       type="text"

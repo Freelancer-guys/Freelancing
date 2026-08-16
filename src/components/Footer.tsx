@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Linkedin, Github } from 'lucide-react';
+import { Linkedin, Instagram } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -14,7 +14,7 @@ export default function Footer() {
             className="text-center md:text-left"
           >
             <p className="text-lg tracking-wide" style={{ letterSpacing: '0.05em' }}>
-              © 2026 Swagath Reddy. Web & AI Specialist.
+              © 2026 Swagath Reddy. Web & AI Development.
             </p>
           </motion.div>
 
@@ -35,13 +35,13 @@ export default function Footer() {
               <Linkedin className="w-5 h-5" />
             </a>
             <a
-              href="https://github.com/swagathreddy"
+              href="https://www.instagram.com/_swagathreddy/"
               target="_blank"
               rel="noopener noreferrer"
               className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
-              aria-label="GitHub"
+              aria-label="Instagram"
             >
-              <Github className="w-5 h-5" />
+              <Instagram className="w-5 h-5" />
             </a>
           </motion.div>
         </div>
