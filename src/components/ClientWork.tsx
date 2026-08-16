@@ -1,21 +1,32 @@
 import { motion, useInView } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
-import { Globe, Server, Sparkles, Calculator, ChevronLeft, ChevronRight, MousePointer2, MapPin, ExternalLink } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Globe, Server, Sparkles, Calculator, ChevronLeft, ChevronRight, MousePointer2, MapPin, ExternalLink, ArrowRight, BookOpen } from 'lucide-react';
 import ImageCarousel from './ImageCarousel';
+import ZooCaseStudyModal from './ZooCaseStudyModal';
 
 const projects = [
   {
     id: 1,
+    icon: Sparkles,
+    title: 'Interactive Ocean Learning Platform',
+    location: 'Zoo Outreach Organisation · India 🇮🇳',
+    isCaseStudy: true,
+    description: 'Interactive educational experiences and games developed to help students explore marine life, ecosystems, climate, and conservation.',
+    features: ['Interactive Learning', 'Educational Games', 'Frontend Development'],
+    images: ['/zoo1.png'],
+  },
+  {
+    id: 2,
     icon: Server,
     title: 'Damodaran IT Consultants',
     location: 'MELBOURNE, Australia 🇦🇺',
-    link: 'https://damodaran.com.au',
+    link: 'https://damodaran.vercel.app/',
     description: 'Clean, professional website for an IT consulting firm specializing in software development and cybersecurity.',
     features: ['Corporate Website', 'IT Services', 'Professional Design'],
     images: ['/damodaran1.png', '/damodaran2.png'], 
   },
   {
-    id: 2,
+    id: 3,
     icon: Sparkles,
     title: 'Vivaah Luxe - Wedding Gallery',
     location: 'UDAIPUR / INDIA 🇮🇳',
@@ -25,7 +36,7 @@ const projects = [
     images: ['/Wedding1.png', '/wedding2.png'], 
   },
   {
-    id: 3,
+    id: 4,
     icon: Sparkles,
     title: 'Lumiera - Interior Studio',
     location: 'PAN-INDIA 🇮🇳',
@@ -35,17 +46,17 @@ const projects = [
     images: ['/interior1.png', '/interior2.png'], 
   },
   {
-    id: 4,
+    id: 5,
     icon: Globe,
     title: 'Infosoft Technologies',
     location: 'MELBOURNE, Australia 🇦🇺',
-    link: 'https://infosofttech.com.au',
+    link: 'https://infosoftechnologies.vercel.app/',
     description: 'Professional website for an IT consulting firm offering cloud computing and data management.',
     features: ['Business Website', 'Service Showcase', 'Contact Sync'],
     images: ['/infosofttech1.png', '/infosofttech2.png'],
   },
   {
-    id: 5,
+    id: 6,
     icon: Calculator,
     title: 'Timber Business Automation',
     location: 'Hyderabad, India 🇮🇳',
@@ -60,6 +71,7 @@ export default function ClientWork() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(scrollRef, { once: true, margin: "-100px" });
   const [activeCard, setActiveCard] = useState(0);
+  const [isZooModalOpen, setIsZooModalOpen] = useState(false);
 
   // Sync the dots with the actual scroll position on mobile
   const handleScroll = () => {
@@ -127,7 +139,6 @@ export default function ClientWork() {
       </motion.div>
 
       {/* The Scroll Container */}
-      {/* The Scroll Container */}
       <div 
         ref={scrollRef}
         onScroll={handleScroll}
@@ -139,37 +150,58 @@ export default function ClientWork() {
             key={project.id} 
             className="min-w-[92%] md:min-w-[48%] lg:min-w-[42%] snap-center"
           >
-            <ProjectCard project={project} index={index} isInView={isInView} />
+            <ProjectCard 
+              project={project} 
+              index={index} 
+              isInView={isInView} 
+              onOpenCaseStudy={() => setIsZooModalOpen(true)}
+            />
           </div>
         ))}
         
         {/* Adjust the spacer to match the new 'peek' width */}
         <div className="min-w-[4%] md:hidden" /> 
       </div>
+
+      <ZooCaseStudyModal isOpen={isZooModalOpen} onClose={() => setIsZooModalOpen(false)} />
     </section>
   );
 }
 
-function ProjectCard({ project, index, isInView }: { project: any, index: number, isInView: boolean }) {
+function ProjectCard({ project, index, isInView, onOpenCaseStudy }: { project: any, index: number, isInView: boolean, onOpenCaseStudy: () => void }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-white rounded-[2.5rem] p-6 md:p-8 shadow-md border border-gray-100 h-full flex flex-col group hover:shadow-xl transition-all select-none"
+      className="bg-white rounded-[2.5rem] p-6 md:p-8 shadow-md border border-gray-100 h-full flex flex-col group hover:shadow-xl transition-all select-none cursor-pointer"
+      onClick={() => project.isCaseStudy && onOpenCaseStudy()}
     >
       <div className="mb-8 -mx-6 md:-mx-8 -mt-6 md:-mt-8 h-56 md:h-64 overflow-hidden rounded-t-[2.5rem] relative">
         <ImageCarousel images={project.images} alt={project.title} />
-        <a 
-          href={project.link} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="absolute inset-0 z-10 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center"
-        >
-          <div className="bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
-            <ExternalLink size={20} className="text-black" />
+        {project.isCaseStudy ? (
+          <div 
+            onClick={onOpenCaseStudy}
+            className="absolute inset-0 z-10 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center"
+          >
+            <div className="bg-[#121212] text-white px-4 py-2.5 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg flex items-center gap-2 text-sm font-medium">
+              <BookOpen size={16} />
+              <span>Read Case Study</span>
+            </div>
           </div>
-        </a>
+        ) : (
+          <a 
+            href={project.link} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="absolute inset-0 z-10 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
+              <ExternalLink size={20} className="text-black" />
+            </div>
+          </a>
+        )}
       </div>
       
       <div className="flex-grow">
@@ -191,12 +223,27 @@ function ProjectCard({ project, index, isInView }: { project: any, index: number
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2 mt-auto">
-        {project.features.map((feature: string, idx: number) => (
-          <span key={idx} className="px-3 py-1 bg-[#F5F5F7] text-[#121212] rounded-full text-[10px] md:text-xs font-semibold">
-            {feature}
-          </span>
-        ))}
+      <div className="flex flex-col gap-4 mt-auto">
+        <div className="flex flex-wrap gap-2">
+          {project.features.map((feature: string, idx: number) => (
+            <span key={idx} className="px-3 py-1 bg-[#F5F5F7] text-[#121212] rounded-full text-[10px] md:text-xs font-semibold">
+              {feature}
+            </span>
+          ))}
+        </div>
+
+        {project.isCaseStudy && (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenCaseStudy();
+            }}
+            className="flex items-center gap-2 text-sm font-bold text-[#121212] group-hover:translate-x-1 transition-transform w-fit pt-2"
+          >
+            <span>View Project</span>
+            <ArrowRight size={16} />
+          </button>
+        )}
       </div>
     </motion.div>
   );

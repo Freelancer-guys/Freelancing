@@ -23,42 +23,51 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     setIsSubmitting(true);
     setError(null);
 
-    // EmailJS Credentials provided by you
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-    // Map your form fields to your EmailJS Template variables
-    const templateParams = {
-      from_name: formData.name,
-      from_email: formData.email,
-      message: formData.message,
-      to_name: 'Swagath', // Optional: your name
-    };
 
-    try {
-      const result = await emailjs.send(
-        serviceId,
-        templateId,
-        templateParams,
-        publicKey
-      );
+    if (serviceId && templateId && publicKey) {
+      try {
+        const result = await emailjs.send(
+          serviceId,
+          templateId,
+          {
+            from_name: formData.name,
+            from_email: formData.email,
+            message: formData.message,
+            to_name: 'Swagath',
+          },
+          publicKey
+        );
 
-      if (result.status === 200) {
-        setIsSuccess(true);
-        setFormData({ name: '', email: '', message: '' });
-        
-        // Auto-close modal after success message
-        setTimeout(() => {
-          setIsSuccess(false);
-          onClose();
-        }, 3000);
+        if (result.status === 200) {
+          setIsSuccess(true);
+          setFormData({ name: '', email: '', message: '' });
+          setTimeout(() => {
+            setIsSuccess(false);
+            onClose();
+          }, 3000);
+          setIsSubmitting(false);
+          return;
+        }
+      } catch (err) {
+        console.warn('EmailJS error, using mailto fallback:', err);
       }
-    } catch (err) {
-      console.error('Failed to send email:', err);
-      setError('Something went wrong. Please try again or email me directly.');
-    } finally {
-      setIsSubmitting(false);
     }
+
+    // Mailto fallback if EmailJS keys are missing or failed
+    const mailtoSubject = encodeURIComponent(`Project Inquiry from ${formData.name}`);
+    const mailtoBody = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
+    window.location.href = `mailto:kasulaswagathreddy4296@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+    setIsSuccess(true);
+    setFormData({ name: '', email: '', message: '' });
+    setTimeout(() => {
+      setIsSuccess(false);
+      onClose();
+    }, 3000);
+    setIsSubmitting(false);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

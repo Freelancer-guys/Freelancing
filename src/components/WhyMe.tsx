@@ -4,18 +4,18 @@ import { Target, Zap, TrendingUp } from 'lucide-react';
 const reasons = [
   {
     icon: Target,
-    title: "Problem-First Approach",
-    description: "I don't just build websites; I solve the technical bottlenecks that are slowing your business down."
+    title: "Problem-First",
+    description: "I start with the business problem, then choose the technology that actually solves it."
   },
   {
     icon: Zap,
-    title: "Efficiency Over Design",
-    description: "Automating your repetitive tasks so you can stop working on the business and start growing it."
+    title: "Built to Perform",
+    description: "Clean architecture, fast experiences, and reliable systems that are built to work—not just look good."
   },
   {
     icon: TrendingUp,
-    title: "Conversion Focused",
-    description: "Every pixel is placed with one goal: turning your visitors into paying customers."
+    title: "Business-Focused",
+    description: "Every feature has a purpose, whether it's improving the user experience, capturing a lead, or automating a process."
   }
 ];
 

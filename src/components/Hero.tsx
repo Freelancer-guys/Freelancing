@@ -41,38 +41,41 @@ export default function Hero({ onContactClick, onAboutMeClick }: HeroProps) {
       >
         <div className="backdrop-blur-3xl bg-white/90 border border-white/50 rounded-[2.5rem] p-8 sm:p-12 md:p-16 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.06)] relative overflow-hidden">
           
-          {/* New Floating Badge: 10+ Projects Delivered */}
-          {/* Floating Badge - Changed phrasing to avoid "10+" repetition */}
+          {/* Floating Badge - Position / Specialty */}
           <div className="flex items-center gap-2 mb-8 px-4 py-2 bg-[#F5F5F7] w-fit rounded-full border border-gray-100 shadow-sm">
             <CheckCircle2 size={16} className="text-[#121212]" />
             <span className="text-xs font-bold uppercase tracking-widest text-[#121212]">
-              Proven Results • 10+ Projects Deliveried
+              WEB DEVELOPMENT • AI & AUTOMATION
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light leading-[1.3] tracking-tight mb-10 text-[#121212]"
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light leading-[1.3] tracking-tight mb-6 text-[#121212]"
               style={{ fontFamily: 'Georgia, serif' }}>
-            I build professional websites and automation systems that <span className="italic font-normal">save you 40+ hours per month</span> and bring you more customers.
+            I build high-performance websites and AI-powered systems for modern businesses.
           </h2>
+
+          <p className="text-base sm:text-lg text-[#121212]/70 font-normal leading-relaxed mb-10 max-w-2xl">
+            From conversion-focused websites to AI agents and automation workflows, I design and build digital products that solve real business problems.
+          </p>
 
           <div className="flex flex-col sm:flex-row gap-4 items-center">
             <button
               onClick={() => document.getElementById('client-work')?.scrollIntoView({ behavior: 'smooth' })}
               className="w-full sm:w-auto px-8 py-4 bg-[#121212] text-white rounded-full font-medium transition-all duration-300 hover:shadow-xl hover:scale-105"
             >
-              View Client Work
+              View My Work
             </button>
             <button
-              onClick={onAboutMeClick}
+              onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
               className="w-full sm:w-auto px-8 py-4 bg-white/50 backdrop-blur-md text-[#121212] rounded-full font-medium border border-[#121212]/10 hover:bg-white transition-all duration-300"
             >
-              About Me
+              What I Build
             </button>
             <button
               onClick={onContactClick}
               className="w-full sm:w-auto px-8 py-4 bg-white/50 backdrop-blur-md text-[#121212] rounded-full font-medium border border-[#121212]/10 hover:bg-white transition-all duration-300"
             >
-              Contact Now
+              Let's Talk
             </button>
           </div>
         </div>

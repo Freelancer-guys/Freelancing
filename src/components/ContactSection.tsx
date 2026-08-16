@@ -32,7 +32,7 @@ export default function ContactSection({ onContactClick }: ContactSectionProps) 
             className="px-10 py-4 bg-[#121212] text-white rounded-full font-medium tracking-wide hover:bg-[#2a2a2a] transition-all duration-300 hover:shadow-xl hover:scale-105"
             style={{ letterSpacing: '0.05em' }}
           >
-            Open Contact Form
+            Let's Talk
           </motion.button>
         </motion.div>
       </div>
