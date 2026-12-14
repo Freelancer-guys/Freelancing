@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Linkedin, Instagram } from 'lucide-react';
+import { Linkedin, Instagram, Mail } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -7,29 +7,39 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             viewport={{ once: true }}
             className="text-center md:text-left"
           >
-            <p className="text-lg tracking-wide" style={{ letterSpacing: '0.05em' }}>
-              © 2026 Swagath Reddy. Web & AI Development.
+            <p className="text-lg font-medium tracking-wide">
+              © 2026 Swagath Reddy. Websites, Internal Tools &amp; Automation.
+            </p>
+            <p className="text-xs text-gray-400 mt-1">
+              swagathreddykasula@gmail.com · Available for Worldwide Remote Projects
             </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
             viewport={{ once: true }}
-            className="flex gap-4"
+            className="flex gap-3"
           >
+            <a
+              href="mailto:swagathreddykasula@gmail.com"
+              className="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
+              aria-label="Email"
+            >
+              <Mail className="w-5 h-5" />
+            </a>
             <a
               href="https://linkedin.com/in/swagathreddykasula"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
+              className="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
               aria-label="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />
@@ -38,7 +48,7 @@ export default function Footer() {
               href="https://www.instagram.com/_swagathreddy/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
+              className="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
               aria-label="Instagram"
             >
               <Instagram className="w-5 h-5" />

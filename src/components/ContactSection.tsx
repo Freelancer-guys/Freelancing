@@ -1,14 +1,21 @@
 import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Mail, Linkedin, Instagram } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Mail, Linkedin, Instagram, Copy, Check, ArrowRight } from 'lucide-react';
 
 interface ContactSectionProps {
-  onContactClick: () => void;
+  onContactClick: (projectType?: string) => void;
 }
 
 export default function ContactSection({ onContactClick }: ContactSectionProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText('swagathreddykasula@gmail.com');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <section id="contact" ref={ref} className="py-24 px-6 md:px-12 lg:px-24 bg-[#F5F5F7]">
@@ -18,28 +25,45 @@ export default function ContactSection({ onContactClick }: ContactSectionProps) 
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-5xl md:text-7xl font-bold mb-4 tracking-tight"
-              style={{ fontFamily: 'Georgia, serif' }}>
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#64748B] mb-3">
+            Fast 12-Hour Response
+          </span>
+          <h2
+            className="text-5xl md:text-7xl font-bold mb-4 tracking-tight text-[#121212]"
+            style={{ fontFamily: 'Georgia, serif' }}
+          >
             Get in Touch
           </h2>
-          <p className="text-xl text-[#475569] mb-10 tracking-wide" style={{ letterSpacing: '0.05em' }}>
-            Have a project in mind? Let's build something great together.
+          <p className="text-lg sm:text-xl text-[#475569] mb-10 leading-relaxed">
+            Tell me what you’re trying to build or automate. I’ll reply within 12 hours, and can
+            prepare a quick 48-hour preview for serious projects.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
             <motion.button
-              onClick={onContactClick}
+              onClick={() => onContactClick()}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="w-full sm:w-auto px-10 py-4 bg-[#121212] text-white rounded-full font-medium tracking-wide hover:bg-[#2a2a2a] transition-all duration-300 hover:shadow-xl hover:scale-105"
-              style={{ letterSpacing: '0.05em' }}
+              className="w-full sm:w-auto px-9 py-4 bg-[#121212] text-white rounded-full font-medium tracking-wide hover:bg-black transition-all duration-300 hover:shadow-xl inline-flex items-center justify-center gap-2"
             >
-              Let's Talk
+              <span>Request a 48h Preview</span>
+              <ArrowRight size={17} />
+            </motion.button>
+
+            <motion.button
+              onClick={handleCopyEmail}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="w-full sm:w-auto px-7 py-4 bg-white text-[#121212] rounded-full font-medium border border-gray-200 hover:bg-gray-100 transition-all inline-flex items-center justify-center gap-2 shadow-sm"
+            >
+              {copied ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
+              <span>{copied ? 'Email Copied!' : 'swagathreddykasula@gmail.com'}</span>
             </motion.button>
           </div>
 
-          {/* Quick Direct Links */}
+          {/* Direct Links */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -51,7 +75,7 @@ export default function ContactSection({ onContactClick }: ContactSectionProps) 
               className="flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-gray-100 text-[#121212] rounded-full text-xs font-semibold shadow-sm border border-gray-200 transition-all"
             >
               <Mail size={14} />
-              <span>Email</span>
+              <span>Open Mail App</span>
             </a>
             <a
               href="https://linkedin.com/in/swagathreddykasula"
@@ -66,10 +90,10 @@ export default function ContactSection({ onContactClick }: ContactSectionProps) 
               href="https://www.instagram.com/_swagathreddy/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 hover:opacity-90 text-white rounded-full text-xs font-semibold shadow-sm transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-gray-100 text-[#121212] rounded-full text-xs font-semibold shadow-sm border border-gray-200 transition-all"
             >
               <Instagram size={14} />
-              <span>Instagram DM</span>
+              <span>Instagram</span>
             </a>
           </motion.div>
         </motion.div>
